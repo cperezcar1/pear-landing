@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PEAR Energy — Suministrador Calificado · México</title>
+<meta name="description" content="Migramos a usuarios industriales y comerciales de tarifa CFE al Mercado Eléctrico Mayorista. Suministro Calificado, Autoconsumo y Servicios eléctricos integrales.">
+<meta property="og:title" content="PEAR Energy — Suministrador Calificado">
+<meta property="og:description" content="Tu energía, bajo tus términos. Suministro Calificado para usuarios > 1 MW.">
+<meta property="og:type" content="website">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy-900: #0d1d35;
+    --navy-700: #15264a;
+    --navy-500: #1a3766;
+    --lime: #a3d639;
+    --lime-dark: #8bb82e;
+    --cyan: #4dc3e6;
+    --gray-50: #f4f6f9;
+    --gray-100: #e3e8ef;
+    --gray-200: #d8dde6;
+    --gray-400: #888;
+    --gray-700: #444;
+    --gray-900: #1a1a1a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: var(--gray-900);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    background: #ffffff;
+  }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ========== NAV ========== */
+  nav {
+    background: var(--navy-900);
+    padding: 16px 0;
+    border-bottom: 3px solid var(--lime);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  nav .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  nav img {
+    height: 44px;
+  }
+
+  nav .nav-cta {
+    display: inline-block;
+    background: var(--lime);
+    color: var(--navy-900);
+    text-decoration: none;
+    padding: 10px 20px;
+    font-weight: 700;
+    font-size: 14px;
+    border-radius: 4px;
+    transition: background 0.2s;
+  }
+
+  nav .nav-cta:hover { background: var(--lime-dark); }
+
+  /* ========== HERO ========== */
+  .hero {
+    background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-700) 60%, var(--navy-500) 100%);
+    color: #ffffff;
+    padding: 90px 0 100px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    top: 0; right: 0;
+    width: 50%; height: 100%;
+    background: radial-gradient(circle at 80% 40%, rgba(163, 214, 57, 0.12) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero .eyebrow {
+    color: var(--lime);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-size: 64px;
+    font-weight: 300;
+    line-height: 1.05;
+    margin-bottom: 28px;
+    letter-spacing: -1px;
+    max-width: 900px;
+  }
+
+  .hero h1 strong {
+    font-weight: 700;
+    color: var(--lime);
+  }
+
+  .hero .sub {
+    font-size: 19px;
+    color: rgba(255,255,255,0.85);
+    max-width: 700px;
+    line-height: 1.55;
+    margin-bottom: 40px;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--lime);
+    color: var(--navy-900);
+    text-decoration: none;
+    padding: 16px 32px;
+    font-weight: 700;
+    font-size: 16px;
+    border-radius: 4px;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: var(--lime-dark);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    display: inline-block;
+    background: transparent;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 16px 28px;
+    font-weight: 600;
+    font-size: 16px;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.4);
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.7);
+  }
+
+  /* ========== PAIN BAND ========== */
+  .pain {
+    background: var(--gray-50);
+    padding: 50px 0;
+    border-bottom: 1px solid var(--gray-200);
+  }
+
+  .pain-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy-900);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 30px;
+  }
+
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+
+  .pain-item {
+    border-left: 3px solid var(--lime);
+    padding-left: 18px;
+  }
+
+  .pain-item .num {
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--navy-900);
+    line-height: 1.05;
+    margin-bottom: 8px;
+  }
+
+  .pain-item .num.text {
+    font-size: 28px;
+  }
+
+  .pain-item .lbl {
+    font-size: 14px;
+    color: var(--gray-700);
+    line-height: 1.5;
+  }
+
+  /* ========== ROUTES ========== */
+  .routes {
+    padding: 80px 0;
+    background: #ffffff;
+  }
+
+  .section-header {
+    margin-bottom: 50px;
+  }
+
+  .section-title {
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--navy-900);
+    margin-bottom: 12px;
+    line-height: 1.15;
+  }
+
+  .section-sub {
+    font-size: 17px;
+    color: var(--gray-700);
+    max-width: 700px;
+  }
+
+  .route-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .route-card {
+    border: 1px solid var(--gray-200);
+    border-top: 5px solid var(--navy-700);
+    padding: 32px 28px;
+    background: #fafbfc;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .route-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(13, 29, 53, 0.1);
+  }
+
+  .route-card.lime { border-top-color: var(--lime); }
+  .route-card.cyan { border-top-color: var(--cyan); }
+
+  .route-num {
+    font-size: 12px;
+    color: var(--navy-700);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .route-card.lime .route-num { color: #6f9525; }
+  .route-card.cyan .route-num { color: #2a8db0; }
+
+  .route-name {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy-900);
+    line-height: 1.2;
+    margin-bottom: 18px;
+  }
+
+  .route-desc {
+    font-size: 15px;
+    color: var(--gray-700);
+    line-height: 1.6;
+    margin-bottom: 22px;
+    flex-grow: 1;
+  }
+
+  .route-tag {
+    font-size: 11px;
+    color: var(--navy-700);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    border-top: 1px solid var(--gray-200);
+    padding-top: 14px;
+  }
+
+  /* ========== ABOUT ========== */
+  .about {
+    background: var(--gray-50);
+    padding: 80px 0;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .about h2 {
+    font-size: 36px;
+    color: var(--navy-900);
+    margin-bottom: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .about p {
+    font-size: 16px;
+    color: var(--gray-700);
+    line-height: 1.7;
+    margin-bottom: 18px;
+  }
+
+  .about p strong { color: var(--navy-900); }
+
+  .credentials {
+    background: #ffffff;
+    padding: 32px 28px;
+    border-left: 5px solid var(--lime);
+    border-radius: 2px;
+  }
+
+  .credentials h3 {
+    font-size: 13px;
+    color: var(--navy-900);
+    margin-bottom: 18px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-weight: 700;
+  }
+
+  .credentials ul {
+    list-style: none;
+  }
+
+  .credentials li {
+    font-size: 14px;
+    color: var(--gray-700);
+    padding: 12px 0;
+    border-bottom: 1px dotted #c5cdd9;
+    line-height: 1.5;
+  }
+
+  .credentials li:last-child { border-bottom: none; }
+
+  .credentials li strong { color: var(--navy-700); }
+
+  /* ========== CONTACT ========== */
+  .contact {
+    background: var(--navy-900);
+    color: #ffffff;
+    padding: 80px 0;
+    position: relative;
+    border-top: 4px solid var(--lime);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .contact h2 {
+    font-size: 38px;
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 18px;
+  }
+
+  .contact h2 strong {
+    color: var(--lime);
+    font-weight: 700;
+  }
+
+  .contact p {
+    font-size: 17px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.55;
+    margin-bottom: 28px;
+  }
+
+  .contact-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .contact-info {
+    background: rgba(255,255,255,0.06);
+    padding: 32px 30px;
+    border: 1px solid rgba(163, 214, 57, 0.3);
+    border-radius: 2px;
+  }
+
+  .contact-info .label {
+    font-size: 11px;
+    color: var(--lime);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .contact-info .val {
+    font-size: 17px;
+    color: #ffffff;
+    font-weight: 600;
+    margin-bottom: 22px;
+    word-break: break-word;
+  }
+
+  .contact-info .val:last-child { margin-bottom: 0; }
+
+  .contact-info a {
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  .contact-info a:hover { color: var(--lime); }
+
+  /* ========== FOOTER ========== */
+  footer {
+    background: #061224;
+    color: rgba(255,255,255,0.7);
+    padding: 32px 0;
+    font-size: 13px;
+  }
+
+  footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  footer .disclaimer {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 16px;
+    line-height: 1.5;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 16px;
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 768px) {
+    .hero { padding: 60px 0 70px 0; }
+    .hero h1 { font-size: 40px; }
+    .hero .sub { font-size: 17px; }
+
+    .pain { padding: 40px 0; }
+    .pain-grid { grid-template-columns: 1fr; gap: 28px; }
+
+    .routes { padding: 60px 0; }
+    .section-title { font-size: 28px; }
+    .route-grid { grid-template-columns: 1fr; gap: 18px; }
+
+    .about { padding: 60px 0; }
+    .about-grid { grid-template-columns: 1fr; gap: 36px; }
+    .about h2 { font-size: 28px; }
+
+    .contact { padding: 60px 0; }
+    .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+    .contact h2 { font-size: 28px; }
+
+    nav .nav-cta { padding: 8px 14px; font-size: 12px; }
+    nav img { height: 36px; }
+
+    footer .container { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== NAV ========== -->
+<nav>
+  <div class="container">
+    <img src="logo.png" alt="PEAR Energy" />
+    <a href="https://wa.me/525525003353?text=Hola%20PEAR%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20Suministro%20Calificado." class="nav-cta">Contáctanos</a>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">Suministrador Calificado · México</div>
+    <h1>Tu energía,<br><strong>bajo tus términos.</strong></h1>
+    <p class="sub">
+      Migramos a usuarios industriales y comerciales de tarifa CFE al Mercado Eléctrico Mayorista
+      con ahorros típicos del 8–12% sobre tarifa regulada y horizontes de precio de hasta 10 años.
+      Sin inversión inicial obligatoria.
+    </p>
+    <div class="hero-buttons">
+      <a href="https://wa.me/525525003353?text=Hola%20PEAR%2C%20me%20interesa%20un%20diagn%C3%B3stico%20gratuito%20de%20mi%20situaci%C3%B3n%20energ%C3%A9tica." class="btn-primary">Solicitar diagnóstico gratuito</a>
+      <a href="#about" class="btn-secondary">Conocer más</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PAIN ========== -->
+<section class="pain">
+  <div class="container">
+    <div class="pain-title">Lo que está pasando en el mercado</div>
+    <div class="pain-grid">
+      <div class="pain-item">
+        <div class="num">+38%</div>
+        <div class="lbl">Incremento acumulado en componente de energía CFE para tarifa GDMTH 2020–2025</div>
+      </div>
+      <div class="pain-item">
+        <div class="num">5.5 GW</div>
+        <div class="lbl">Demanda industrial y comercial ya atendida bajo Suministro Calificado en el MEM</div>
+      </div>
+      <div class="pain-item">
+        <div class="num text">Red saturada</div>
+        <div class="lbl">La capacidad de conexión disponible es limitada — el acceso a energía nueva ya no es automático</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ROUTES ========== -->
+<section class="routes" id="rutas">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Tres rutas. Una sola contraparte.</h2>
+      <p class="section-sub">Diseñamos la solución según tu perfil de consumo, infraestructura y horizonte de planeación.</p>
+    </div>
+    <div class="route-grid">
+
+      <div class="route-card">
+        <div class="route-num">Ruta 01</div>
+        <div class="route-name">Suministro Calificado</div>
+        <div class="route-desc">
+          Migración de tarifa CFE al MEM con contrato a precio fijo, indexado o híbrido.
+          Cobertura ante volatilidad regulatoria. Sin CapEx.
+        </div>
+        <div class="route-tag">Para usuarios &gt; 1 MW</div>
+      </div>
+
+      <div class="route-card lime">
+        <div class="route-num">Ruta 02</div>
+        <div class="route-name">Autoconsumo con o sin inversión</div>
+        <div class="route-desc">
+          Generación solar en sitio bajo modelo PPA (sin CapEx) o compra directa.
+          Estructura financiera con socios institucionales.
+        </div>
+        <div class="route-tag">Solar · Cogeneración · Híbrido</div>
+      </div>
+
+      <div class="route-card cyan">
+        <div class="route-num">Ruta 03</div>
+        <div class="route-name">Servicios eléctricos integrales</div>
+        <div class="route-desc">
+          Estudios, ingeniería e infraestructura de media tensión necesarios
+          para tu migración. Coordinados a través de empresa hermana especializada.
+        </div>
+        <div class="route-tag">Estudios · MT · Conexión</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== ABOUT ========== -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <h2>Operamos el MEM desde su origen.</h2>
+        <p>
+          PEAR Energy nace de un equipo con más de <strong>10 años de experiencia operando el Mercado
+          Eléctrico Mayorista mexicano</strong> desde su arranque en 2016. Hemos estado del lado del
+          regulador, de la generación, de la banca y del comercializador.
+        </p>
+        <p>
+          Esa trayectoria nos permite estructurar contratos que reflejan la realidad regulatoria
+          y operativa del SIN, no proyecciones de manual. Conocemos cómo se forman los precios
+          en cada zona del SIN, qué riesgos asume realmente un usuario calificado y cómo estructurar
+          coberturas que aguanten ciclos completos de mercado.
+        </p>
+      </div>
+      <div class="credentials">
+        <h3>Trayectoria del equipo</h3>
+        <ul>
+          <li><strong>10+ años</strong> — Operando el MEM desde su origen en 2016</li>
+          <li><strong>Generación</strong> — Estructuración de PPAs y portafolios renovables</li>
+          <li><strong>Comercialización</strong> — Suministro a usuarios calificados industriales</li>
+          <li><strong>Banca</strong> — Análisis macroeconómico y financiero</li>
+          <li><strong>CENACE</strong> — Certificación MEM Básico</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section class="contact" id="contacto">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <h2>Empecemos por un <strong>diagnóstico gratuito</strong> de tu situación energética.</h2>
+        <p>
+          Con doce meses de tu consumo te entregamos un análisis de elegibilidad,
+          estimación de ahorros y propuesta preliminar. Sin compromiso.
+        </p>
+        <div class="contact-buttons">
+          <a href="https://wa.me/525525003353?text=Hola%20PEAR%2C%20me%20interesa%20un%20diagn%C3%B3stico%20gratuito%20de%20mi%20situaci%C3%B3n%20energ%C3%A9tica." class="btn-primary">Escribir por WhatsApp</a>
+          <a href="mailto:hola@pear-energy.com.mx?subject=Solicitud%20de%20diagn%C3%B3stico%20energ%C3%A9tico" class="btn-secondary">Enviar correo</a>
+        </div>
+      </div>
+      <div class="contact-info">
+        <div class="label">Correo</div>
+        <div class="val"><a href="mailto:hola@pear-energy.com.mx">hola@pear-energy.com.mx</a></div>
+        <div class="label">WhatsApp / Teléfono</div>
+        <div class="val"><a href="https://wa.me/525525003353">+52 55 2500 3353</a></div>
+        <div class="label">Oficina</div>
+        <div class="val">Presidente Masaryk 111, Piso 1 Ofna. 01<br>Polanco V Sección, CDMX 11560</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="container">
+    <div>© 2026 PEAR Energy · Power · Energy · Renewables</div>
+    <div>Presidente Masaryk 111, Piso 1 Ofna. 01, Polanco V Sección, CDMX 11560</div>
+  </div>
+  <div class="container">
+    <div class="disclaimer">
+      PEAR Energy se encuentra en proceso de obtención del permiso de Suministro Calificado ante
+      la Comisión Nacional de Energía (CNE). Los ahorros mencionados son típicos y dependen del
+      perfil específico de consumo de cada cliente.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
